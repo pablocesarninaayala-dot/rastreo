@@ -2,9 +2,13 @@
 
 header('Content-Type: application/json; charset=utf-8');
 
-$ip = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
+$ipReal = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
 $fecha = (new DateTime())->format('Y-m-d H:i:s');
-$linea = sprintf("%s | %s\n", $fecha, $ip);
+$linea = sprintf(
+    "%s | ip_vpn_o_red=%s\n",
+    $fecha,
+    $ipReal
+);
 $archivo = __DIR__ . DIRECTORY_SEPARATOR . 'ips.txt';
 
 $resultado = file_put_contents($archivo, $linea, FILE_APPEND | LOCK_EX);
