@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Última Hora</title>
+</head>
+<body>
+  <h1>Última Hora: Noticia Importante</h1>
+  <p>Aquí va el contenido de tu noticia falsa para el laboratorio...</p>
+  <p><small>Esta página registra tu dirección IP y la fecha de acceso.</small></p>
+
+  <script>
+    fetch('registrar.php', { cache: 'no-store' })
+      .catch(error => console.error('No se pudo registrar el acceso', error));
+  </script>
+</body>
+</html>
